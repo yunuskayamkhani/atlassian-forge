@@ -5,13 +5,15 @@ import { ConnectBitbucket } from './components/ConnectBitbucket';
 import { Dashboard } from './components/Dashboard';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { ErrorState } from './components/ErrorState';
+import { IssueProgressPanel } from './components/IssueProgressPanel';
 import { LoadingSkeleton } from './components/LoadingSkeleton';
 import { WaitingForAdmin } from './components/WaitingForAdmin';
 import { useProjectContext } from './state/useProjectContext';
 
 function Shell() {
   const projectContext = useProjectContext();
-  const discovery = useDiscovery(projectContext.projectKey ?? '');
+  const isIssuePanel = projectContext.moduleKey === 'bitbucket-issue-progress';
+  const discovery = useDiscovery(isIssuePanel ? '' : (projectContext.projectKey ?? ''));
 
   if (projectContext.loadState === 'loading') {
     return <LoadingSkeleton />;
@@ -24,6 +26,10 @@ function Shell() {
         onRetry={projectContext.reload}
       />
     );
+  }
+
+  if (isIssuePanel) {
+    return <IssueProgressPanel issueKey={projectContext.issueKey} projectKey={projectContext.projectKey} />;
   }
 
   if (discovery.loadState === 'loading' && !discovery.lastUpdated && !discovery.needsConnection) {

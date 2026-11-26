@@ -128,6 +128,26 @@ export type PullRequest = {
   jiraKeys: string[];
 };
 
+export type IssueRepositoryRef = {
+  repositoryName: string;
+  repositoryFullName: string;
+};
+
+export type IssuePullRequest = PullRequest & IssueRepositoryRef;
+export type IssueCommit = Commit & IssueRepositoryRef;
+export type IssuePipelineRun = PipelineRun & IssueRepositoryRef;
+export type IssueDeployment = Deployment & IssueRepositoryRef;
+
+export type IssueProgress = {
+  issueKey: string;
+  issueStatus: JiraStatus | null;
+  mappingFound: boolean;
+  pullRequests: IssuePullRequest[];
+  commits: IssueCommit[];
+  pipelines: IssuePipelineRun[];
+  deployments: IssueDeployment[];
+};
+
 export type FailureResult = {
   ok: false;
   status: number;

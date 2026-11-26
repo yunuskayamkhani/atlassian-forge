@@ -6,6 +6,16 @@ modules:
         function: resolver
       title: Bitbucket Engineering
       layout: blank
+  jira:issuePanel:
+    - key: bitbucket-issue-progress
+      resource: main
+      resolver:
+        function: resolver
+      viewportSize: medium
+      title: Bitbucket progress
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+      displayConditions:
+        projectKey: PICO
   function:
     - key: resolver
       handler: index.handler

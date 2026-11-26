@@ -11,6 +11,7 @@ import { getPipelines } from './resolvers/pipelines';
 import { getDeployments } from './resolvers/deployments';
 import { getIssueStatuses } from './resolvers/jiraIssues';
 import { getBoards, getSprints } from './resolvers/sprints';
+import { getIssueProgress } from './resolvers/issueProgress';
 
 const resolver = new Resolver();
 
@@ -34,5 +35,6 @@ resolver.define('getDeployments', (req) => getDeployments(req.payload));
 resolver.define('getIssueStatuses', (req) => getIssueStatuses(req.payload));
 resolver.define('getBoards', (req) => getBoards(req.payload));
 resolver.define('getSprints', (req) => getSprints(req.payload));
+resolver.define('getIssueProgress', (req) => getIssueProgress(req.payload, req.context));
 
 export const handler = resolver.getDefinitions();

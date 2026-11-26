@@ -588,3 +588,74 @@ td code {
     width: 100%;
   }
 }
+
+.issue-progress-panel {
+  padding: 16px;
+  display: grid;
+  gap: 16px;
+  background: var(--bg);
+  min-height: 100%;
+}
+
+.issue-progress-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.issue-progress-title {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+
+.issue-progress-content {
+  display: grid;
+  gap: 16px;
+}
+
+.issue-progress-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+}
+
+.issue-progress-summary .mini-metric p,
+.issue-progress-summary .mini-metric .jira-status {
+  margin-top: 8px;
+}
+
+.issue-progress-summary .mini-metric .jira-status {
+  display: inline-block;
+}
+
+.issue-progress-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+}
+
+.issue-progress-section h3 {
+  margin: 0 0 12px;
+  font-size: 14px;
+}
+
+.issue-progress-section .table-wrap {
+  margin: 0 -4px;
+}
+
+.issue-progress-section td,
+.issue-progress-section th {
+  padding: 6px 8px;
+  font-size: 12px;
+}
+
+@media (max-width: 720px) {
+  .issue-progress-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
