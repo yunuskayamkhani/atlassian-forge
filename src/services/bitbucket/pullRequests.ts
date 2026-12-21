@@ -134,7 +134,14 @@ export function filterByDestinationBranch(
   pullRequests: PullRequest[],
   targetBranch: string
 ): PullRequest[] {
-  return targetBranch ? pullRequests.filter((pullRequest) => pullRequest.targetBranch === targetBranch) : pullRequests;
+  const branchName = normalizeDestinationBranch(targetBranch);
+  return branchName
+    ? pullRequests.filter((pullRequest) => pullRequest.targetBranch === branchName)
+    : pullRequests;
+}
+
+function normalizeDestinationBranch(targetBranch: string): string {
+  return targetBranch.trim().replace(/ /g, '_');
 }
 
 export function filterByUpdatedSince(pullRequests: PullRequest[], from: number | null): PullRequest[] {
@@ -164,8 +171,13 @@ export async function listPullRequests(
   const query = statesForFilter(prStatus)
     .map((state) => `state=${state}`)
     .join('&');
-  const branchQuery = destinationBranch
-    ? `&q=${encodeURIComponent(`destination.branch.name="${destinationBranch.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`)}`
+  const normalizedDestinationBranch = destinationBranch
+    ? normalizeDestinationBranch(destinationBranch)
+    : '';
+  const branchQuery = normalizedDestinationBranch
+    ? `&q=${encodeURIComponent(
+        `destination.branch.name="${normalizedDestinationBranch.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`
+      )}`
     : '';
   const base = `/2.0/repositories/${encodeURIComponent(ws)}/${encodeURIComponent(
     repo

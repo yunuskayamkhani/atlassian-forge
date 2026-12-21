@@ -62,6 +62,17 @@ describe('filterByDestinationBranch', () => {
     ]);
   });
 
+  it('matches sprint destination branches when the configured name uses spaces instead of underscores', () => {
+    const pullRequest = normalizePullRequest({
+      ...rawPr,
+      destination: { branch: { name: 'Sprint-69/Development_Sprint-69' } }
+    })!;
+
+    expect(filterByDestinationBranch([pullRequest], 'Sprint-69/Development Sprint-69')).toEqual([
+      pullRequest
+    ]);
+  });
+
   describe('filterByUpdatedSince', () => {
     it('keeps pull requests updated after the selected range start', () => {
       const pullRequests = [
@@ -220,6 +231,22 @@ describe('listPullRequests', () => {
 
     const url = new URL(`https://api.bitbucket.org${requested[0]}`);
     expect(url.searchParams.get('q')).toBe('destination.branch.name="Sprint-68/Development_Sprint-68"');
+  });
+
+  it('normalizes spaces in the configured destination branch before querying Bitbucket', async () => {
+    const requested: string[] = [];
+    const client: BitbucketClient = {
+      getRelative: async (path: string) => {
+        requested.push(path);
+        return { values: [] };
+      },
+      getAbsolute: async () => ({ values: [] })
+    };
+
+    await listPullRequests(workspaceId, repoId, 'ALL', client, 'Sprint-69/Development Sprint-69');
+
+    const url = new URL(`https://api.bitbucket.org${requested[0]}`);
+    expect(url.searchParams.get('q')).toBe('destination.branch.name="Sprint-69/Development_Sprint-69"');
   });
 
   it('escapes quotes and backslashes in a destination branch filter', async () => {
